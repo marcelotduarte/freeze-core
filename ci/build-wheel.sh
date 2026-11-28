@@ -125,6 +125,7 @@ _build_sdist () {
 _build_wheel () {
     local args
     read -ra args <<<"$*"
+    rm -rf build
     rm -f "$WHEELHOUSE/$PKG_NAME"
     if [ "$IS_CONDA" == "1" ] || [ "$IS_MINGW" == "1" ]; then
         $PYTHON -m build -n -x --wheel -o wheelhouse
