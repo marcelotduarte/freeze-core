@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, cast
 if TYPE_CHECKING:
     from importlib.machinery import SourcelessFileLoader
 
-sys.frozen = True  # ty: ignore[unresolved-attribute]
+sys.frozen = True  # ty: ignore[missing-attribute]
 
 ERROR_MSG = "Error: main script {name!r} {msg}"
 

@@ -54,8 +54,8 @@ Tracker = "https://github.com/marcelotduarte/cx_Freeze/issues"
 
 [dependency-groups]
 dev = [
-    "cibuildwheel>=4.3.5",
-    "prek>=0.5.10,<0.6.0",
+    "cibuildwheel==4.3.5",
+    "prek==0.5.12",
     # dependencies for build (same as requires)
     "setuptools>=84.0,<85.0",
     "cx-logging>=3.2 ;sys_platform == 'win32'",
@@ -74,8 +74,10 @@ include-package-data = true
 package-dir = {"" = "src"}
 zip-safe = false
 
+[tool.setuptools.exclude-package-data]
+"*" = ["*.pyc", "*.pyo"]
+
 [tool.setuptools.packages.find]
-namespaces = false
 where = ["src"]
 
 [tool.cibuildwheel]
@@ -88,6 +90,7 @@ before-build = [
     "cd /opt/_internal",
     "tar -xvf static-libs-for-embedding-only.tar.xz",
 ]
+environment = { PYTHONDONTWRITEBYTECODE="1" }
 # cibuildwheel uses `manylinux_2_28` by default, which includes OpenSSL 1.1.1k
 # manylinux2014 includes OpenSSL 3.5.x
 manylinux-x86_64-image = "quay.io/pypa/manylinux2014_x86_64:latest"
@@ -114,7 +117,7 @@ repair-wheel-command = ""
 [[tool.cibuildwheel.overrides]]
 select = "cp3{11,12,13,14,14t,15,15t}-win_arm64"
 before-build = [
-    "uv pip install setuptools~=84.0",
+    "uv pip install setuptools>=84.0,<85.0\"",
     "uv pip install --index-url https://test.pypi.org/simple/ cx-logging",
 ]
 build-frontend = { name = "build[uv]", args = ["--no-isolation"] }

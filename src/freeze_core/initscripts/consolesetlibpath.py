@@ -27,7 +27,7 @@ if sys.prefix not in paths:
     os.environ["LD_LIBRARY_PATH"] = os.pathsep.join(paths)
     os.execv(sys.executable, sys.argv)  # noqa: S606
 
-sys.frozen = True  # ty: ignore[unresolved-attribute]
+sys.frozen = True  # ty: ignore[missing-attribute]
 sys.path = sys.path[:4]
 
 
