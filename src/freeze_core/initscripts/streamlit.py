@@ -7,7 +7,7 @@ import sys
 from importlib import import_module
 from tempfile import TemporaryDirectory
 
-sys.frozen = True  # ty: ignore[unresolved-attribute]
+sys.frozen = True  # ty: ignore[missing-attribute]
 
 
 def run(name: str) -> None:

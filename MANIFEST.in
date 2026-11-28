@@ -6,3 +6,4 @@ graft ci
 graft src
 graft tests
 prune src/*/frozen
+global-exclude *.py[co]
