@@ -58,7 +58,7 @@ repos:
         types_or: [yaml, markdown, html, css, scss, javascript, json]
 
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: d417594e79e318c91a554e907f6dafdbea7e3268 # frozen: v0.0.112
+    rev: 2ec9a1f692030a9bb79cb0c26b567929ff68c7ec # frozen: v0.0.115
     hooks:
       - id: ty
         args: [--no-sync]
