@@ -144,10 +144,15 @@ if [ "$IS_CONDA" == "1" ]; then
     $CONDA_EXE install -c conda-forge "${pkgs[@]}" -S -q -y
 elif [ "$IS_MINGW" == "1" ]; then
     # Packages to install
-    pkgs=("$MINGW_PACKAGE_PREFIX-python-build")
-    if ! which python &>/dev/null; then
-        pkgs+=("$MINGW_PACKAGE_PREFIX-python")
-    fi
+    pkgs=(
+      "${MINGW_PACKAGE_PREFIX}-ca-certificates"
+      "${MINGW_PACKAGE_PREFIX}-cc"
+      "${MINGW_PACKAGE_PREFIX}-tools"
+      "${MINGW_PACKAGE_PREFIX}-python"
+      "${MINGW_PACKAGE_PREFIX}-python-build"
+      "${MINGW_PACKAGE_PREFIX}-python-installer"
+      "${MINGW_PACKAGE_PREFIX}-python-setuptools"
+    )
 
     # Dependencies of the project
     if [ -f requirements.txt ]; then
