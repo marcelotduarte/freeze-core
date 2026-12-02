@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import pytest
+
 if TYPE_CHECKING:
     from tests.conftest import TempPackage
 
@@ -34,6 +36,7 @@ pyproject.toml
 """
 
 
+@pytest.mark.venv
 def test_ctypes(tmp_package: TempPackage) -> None:
     """Test if ctypes hook is working correctly."""
     tmp_package.create(SOURCE_TEST_CTYPES)
