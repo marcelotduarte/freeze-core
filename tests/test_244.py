@@ -44,6 +44,7 @@ pyproject.toml
 @pytest.mark.skipif(
     sys.version_info < (3, 14), reason="Module of Python 3.14+"
 )
+@pytest.mark.venv
 def test_interpreters(tmp_package: TempPackage) -> None:
     """Test if concurrent.interpreters is correctly imported."""
     tmp_package.create(SOURCE)
