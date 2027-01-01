@@ -23,10 +23,10 @@ repos:
     hooks:
       - id: validate-pyproject
         additional_dependencies:
-          - validate-pyproject-schema-store[all]==2026.12.09
+          - validate-pyproject-schema-store[all]==2026.12.24
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # frozen: v0.17.8
     hooks:
       - id: ruff-check
         args: ["--fix", "--show-fixes", "--unsafe-fixes"]
@@ -40,7 +40,7 @@ repos:
         exclude: (?x)^(src/freeze_core/include/pythoncapi_compat.h)$
 
   - repo: https://github.com/pre-commit/mirrors-clang-format
-    rev: ce4bd7270237e95464b37d808b942f02785192c4 # frozen: v23.1.5
+    rev: 83fd2c08b5d8d02b304bb024983c775927ca13b3 # frozen: v23.1.8
     hooks:
       - id: clang-format
         exclude: (?x)^(src/freeze_core/include/pythoncapi_compat.h)$
@@ -52,13 +52,13 @@ repos:
       - id: gitleaks
 
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: 82ec50716e4107c0131e9d07e4c115d8973d6892 # frozen: v3.10.2
+    rev: 95bfc3e4fe1aaeb838617a6f0c949684b2b84e91 # frozen: v3.10.3
     hooks:
       - id: prettier
         types_or: [yaml, markdown, html, css, scss, javascript, json]
 
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: 22c2950f1fa39cfbf1d44b790dbf624c9ca032c8 # frozen: v1.3.0
+    rev: f9a43c7988c5e69c3889462b567eafc3524a8f23 # frozen: v1.5.0
     hooks:
       - id: ty
         args: [--no-sync]
