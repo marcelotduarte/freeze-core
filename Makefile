@@ -49,20 +49,20 @@ tests:
 	./ci/install-tools.sh --tests
 	@rm -rf build dist wheelhouse
 	./ci/build-wheel.sh --install
-	cp pyproject.toml $(COV_TMPDIR)/
-	cp -a tests/ $(COV_TMPDIR)/
-	cp -a wheelhouse $(COV_TMPDIR)/
-	cd $(COV_TMPDIR) && pytest -v tests || true
+	cp pyproject.toml "$(COV_TMPDIR)"/
+	cp -a tests/ "$(COV_TMPDIR)"/
+	cp -a wheelhouse "$(COV_TMPDIR)"/
+	cd "$(COV_TMPDIR)" && (pytest || pytest --last-failed --last-failed-no-failures none -s || true)
 
 .PHONY: cov
 cov:
 	./ci/install-tools.sh --tests
 	@rm -rf build dist wheelhouse
 	./ci/build-wheel.sh --install
-	cp pyproject.toml $(COV_TMPDIR)/
-	cp -a tests/ $(COV_TMPDIR)/
-	cp -a wheelhouse $(COV_TMPDIR)/
-	cd $(COV_TMPDIR) && coverage run || true
+	cp pyproject.toml "$(COV_TMPDIR)"/
+	cp -a tests/ "$(COV_TMPDIR)"/
+	cp -a wheelhouse "$(COV_TMPDIR)"/
+	cd "$(COV_TMPDIR)" && (coverage run || coverage run -m pytest --last-failed --last-failed-no-failures none -s || true)
 	coverage combine --keep --quiet -a $(COV_TMPDIR)/
 	coverage report
 	coverage html --show-contexts
